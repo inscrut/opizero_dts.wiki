@@ -9,7 +9,14 @@
 > Уровни на всех выводах 3.3В. На плате установлен понижающий преобразователь, питание 5В.
 
 
-## Драйвер
+## Кратко
+
+Далее будет копия текста автора, оставляю здесь на всякий случай (если вдруг пропадет информация). 
+Автор описывает установку на Orange Pi 3 LTS с процессором H6. На другие делаете по аналогии.
+В данном репозитории я скопировал исходники для драйвера, и привел файлы конфигурации для Orange Pi Zero и дисплея от FlyingBear Ghost 6 (MKS TS35), дисплей повернут, его поворот, кстати, также указывается в DTS файле, обратите на это внимание, если вам поворот не нужен - поправьте файлы dts и .conf для тачскрина.
+
+
+## Установка драйвера
 
 В ядре нет подходящего драйвера для контроллера st7796s. Есть [пример настройки на raspberry pi](https://github.com/willngton/3DPrinterConfig/blob/main/mks_ts35/mks_ts35_guide_archived.md) с драйвером tinylcd35. Однако в mainline ядре такого драйвера нет, и сам автор говорит, что “This guide have been archived due some kernel changes on raspbian mainline kernel”.
 
@@ -44,7 +51,7 @@ git clone https://github.com/Sergey1560/fb_st7796s.git
 cd fb_st7796s/kernel_module/
 ```
 
-[Git-репозиторий](../_attach/fb_st7796s-master.zip)
+[Git-репозиторий](https://github.com/Sergey1560/fb_st7796s)
 
 Сборка драйвера:
 
@@ -76,6 +83,8 @@ sudo lsinitramfs /boot/initrd.img-5.15.48-sunxi64 |grep fb
 cd ../dts/
 sudo armbian-add-overlay sun50i-h6-st7796s.dts
 ```
+
+> Тут указываете свой DTS если у вас другая железка, например Orange Pi Zero
 
 На этом можно перезагрузить систему и убедиться, что экран работает:
 
